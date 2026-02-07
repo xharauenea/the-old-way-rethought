@@ -1,0 +1,52 @@
+/* Global padding for all slides */
+.slidev-layout {
+  padding: 2.5rem 3rem !important;
+}
+
+/* Slide titles: larger and centered across all layouts */
+h1 {
+  font-size: 2.75rem !important;
+  line-height: 1.2 !important;
+  text-align: center;
+  margin-top: 0 !important;
+  margin-bottom: 1.5rem !important;
+}
+
+/* Cover titles: even bigger */
+.cover h1 {
+  font-size: 4rem !important;
+  line-height: 1.1 !important;
+}
+
+.cover .self-center {
+  text-align: center;
+}
+
+/* Cover layout: center content both horizontally and vertically */
+.cover {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+}
+
+/* Default layout: vertically center content */
+.slidev-layout.default {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Two-columns layout: vertically center content */
+.slidev-layout.two-columns {
+  align-items: center;
+}
+
+/* Two-columns titles: left-align and span full width */
+.slidev-layout.two-columns h1 {
+  text-align: left;
+  grid-column: 1 / -1;
+  font-size: 2.25rem !important;
+  margin-bottom: 1rem !important;
+}
