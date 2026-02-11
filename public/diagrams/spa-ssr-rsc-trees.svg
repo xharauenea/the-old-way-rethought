@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1050 440" fill="none">
+  <style>
+    text { font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    .title { font-size: 22px; font-weight: 700; fill: #ffffff; }
+    .label { font-size: 15px; font-weight: 500; fill: #ffffff; }
+    .subtitle { font-size: 13px; fill: #868e96; }
+    .node-client { fill: #1971c2; stroke: #a5d8ff; stroke-width: 2; rx: 6; }
+    .node-server { fill: #2f9e44; stroke: #b2f2bb; stroke-width: 2; rx: 6; }
+    .edge-client { stroke: #a5d8ff; stroke-width: 1.5; fill: none; }
+    .edge-server { stroke: #b2f2bb; stroke-width: 1.5; fill: none; }
+    .edge-mixed { stroke: #868e96; stroke-width: 1.5; fill: none; }
+    .dashed-border { stroke: #868e96; stroke-width: 1.5; stroke-dasharray: 8 4; fill: none; rx: 8; opacity: 0.5; }
+    .arrow-client { fill: #a5d8ff; }
+    .arrow-server { fill: #b2f2bb; }
+  </style>
+
+  <!-- ==================== SPA COLUMN ==================== -->
+  <text x="175" y="38" text-anchor="middle" class="title">SPA</text>
+
+  <!-- App -->
+  <rect x="125" y="60" width="100" height="38" class="node-client"/>
+  <text x="175" y="84" text-anchor="middle" class="label">App</text>
+
+  <!-- App -> Layout -->
+  <line x1="155" y1="98" x2="130" y2="148" class="edge-client"/>
+  <polygon points="126,146 134,146 130,154" class="arrow-client"/>
+
+  <!-- App -> Nav -->
+  <line x1="195" y1="98" x2="220" y2="148" class="edge-client"/>
+  <polygon points="216,146 224,146 220,154" class="arrow-client"/>
+
+  <!-- Layout -->
+  <rect x="75" y="155" width="100" height="38" class="node-client"/>
+  <text x="125" y="179" text-anchor="middle" class="label">Layout</text>
+
+  <!-- Nav -->
+  <rect x="185" y="155" width="100" height="38" class="node-client"/>
+  <text x="235" y="179" text-anchor="middle" class="label">Nav</text>
+
+  <!-- Layout -> Page -->
+  <line x1="125" y1="193" x2="125" y2="243" class="edge-client"/>
+  <polygon points="121,241 129,241 125,249" class="arrow-client"/>
+
+  <!-- Page -->
+  <rect x="75" y="250" width="100" height="38" class="node-client"/>
+  <text x="125" y="274" text-anchor="middle" class="label">Page</text>
+
+  <!-- Page -> Button -->
+  <line x1="125" y1="288" x2="125" y2="338" class="edge-client"/>
+  <polygon points="121,336 129,336 125,344" class="arrow-client"/>
+
+  <!-- Button -->
+  <rect x="75" y="345" width="100" height="38" class="node-client"/>
+  <text x="125" y="369" text-anchor="middle" class="label">Button</text>
+
+  <!-- SPA Subtitle -->
+  <text x="175" y="415" text-anchor="middle" class="subtitle">All JS. All hydration.</text>
+
+
+  <!-- ==================== SSR COLUMN ==================== -->
+  <text x="525" y="38" text-anchor="middle" class="title">SSR</text>
+
+  <!-- Dashed border around the SSR tree -->
+  <rect x="410" y="50" width="230" height="350" class="dashed-border"/>
+
+  <!-- App -->
+  <rect x="475" y="60" width="100" height="38" class="node-client"/>
+  <text x="525" y="84" text-anchor="middle" class="label">App</text>
+
+  <!-- App -> Layout -->
+  <line x1="505" y1="98" x2="480" y2="148" class="edge-client"/>
+  <polygon points="476,146 484,146 480,154" class="arrow-client"/>
+
+  <!-- App -> Nav -->
+  <line x1="545" y1="98" x2="570" y2="148" class="edge-client"/>
+  <polygon points="566,146 574,146 570,154" class="arrow-client"/>
+
+  <!-- Layout -->
+  <rect x="425" y="155" width="100" height="38" class="node-client"/>
+  <text x="475" y="179" text-anchor="middle" class="label">Layout</text>
+
+  <!-- Nav -->
+  <rect x="535" y="155" width="100" height="38" class="node-client"/>
+  <text x="585" y="179" text-anchor="middle" class="label">Nav</text>
+
+  <!-- Layout -> Page -->
+  <line x1="475" y1="193" x2="475" y2="243" class="edge-client"/>
+  <polygon points="471,241 479,241 475,249" class="arrow-client"/>
+
+  <!-- Page -->
+  <rect x="425" y="250" width="100" height="38" class="node-client"/>
+  <text x="475" y="274" text-anchor="middle" class="label">Page</text>
+
+  <!-- Page -> Button -->
+  <line x1="475" y1="288" x2="475" y2="338" class="edge-client"/>
+  <polygon points="471,336 479,336 475,344" class="arrow-client"/>
+
+  <!-- Button -->
+  <rect x="425" y="345" width="100" height="38" class="node-client"/>
+  <text x="475" y="369" text-anchor="middle" class="label">Button</text>
+
+  <!-- SSR Subtitle -->
+  <text x="525" y="415" text-anchor="middle" class="subtitle">Server pre-renders → Browser re-runs all.</text>
+
+
+  <!-- ==================== RSC COLUMN ==================== -->
+  <text x="875" y="38" text-anchor="middle" class="title">RSC</text>
+
+  <!-- App (server) -->
+  <rect x="825" y="60" width="100" height="38" class="node-server"/>
+  <text x="875" y="84" text-anchor="middle" class="label">App</text>
+
+  <!-- App -> Layout (server->server) -->
+  <line x1="855" y1="98" x2="830" y2="148" class="edge-server"/>
+  <polygon points="826,146 834,146 830,154" class="arrow-server"/>
+
+  <!-- App -> Nav (server->client) -->
+  <line x1="895" y1="98" x2="920" y2="148" class="edge-client"/>
+  <polygon points="916,146 924,146 920,154" class="arrow-client"/>
+
+  <!-- Layout (server) -->
+  <rect x="775" y="155" width="100" height="38" class="node-server"/>
+  <text x="825" y="179" text-anchor="middle" class="label">Layout</text>
+
+  <!-- Nav (client) -->
+  <rect x="885" y="155" width="100" height="38" class="node-client"/>
+  <text x="935" y="179" text-anchor="middle" class="label">Nav</text>
+
+  <!-- Layout -> Page (server->server) -->
+  <line x1="825" y1="193" x2="825" y2="243" class="edge-server"/>
+  <polygon points="821,241 829,241 825,249" class="arrow-server"/>
+
+  <!-- Page (server) -->
+  <rect x="775" y="250" width="100" height="38" class="node-server"/>
+  <text x="825" y="274" text-anchor="middle" class="label">Page</text>
+
+  <!-- Page -> Button (server->client) -->
+  <line x1="825" y1="288" x2="825" y2="338" class="edge-client"/>
+  <polygon points="821,336 829,336 825,344" class="arrow-client"/>
+
+  <!-- Button (client) -->
+  <rect x="775" y="345" width="100" height="38" class="node-client"/>
+  <text x="825" y="369" text-anchor="middle" class="label">Button</text>
+
+  <!-- RSC Subtitle -->
+  <text x="875" y="415" text-anchor="middle" class="subtitle">Only interactive parts get JS.</text>
+
+</svg>
